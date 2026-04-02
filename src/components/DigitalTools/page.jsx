@@ -10,69 +10,16 @@ import {
 } from "lucide-react";
 import { toast } from "react-toastify";
 import Cart from "../Cart/page";
+import { products } from "../../data/products";
 
-const products = [
-  {
-    id: 1,
-    name: "AI Writing Pro",
-    desc: "Generate high-quality content 10x faster with our advanced AI writing assistant.",
-    price: 29,
-    tag: "Best Seller",
-    tagColor: "badge-warning bg-yellow-100 text-yellow-800 border-none",
-    icon: PenTool,
-    features: ["Unlimited generations", "All writing templates", "Premium support"],
-  },
-  {
-    id: 2,
-    name: "Design Templates Pack",
-    desc: "10,000+ premium design templates for social media, presentations, and web.",
-    price: 49,
-    tag: "Popular",
-    tagColor: "badge-error bg-orange-100 text-orange-800 border-none",
-    icon: Palette,
-    features: ["10,000+ templates", "Weekly updates", "Commercial license"],
-  },
-  {
-    id: 3,
-    name: "Premium Stock Assets",
-    desc: "Exclusive collection of high-res photos, vectors, and video footage.",
-    price: 99,
-    tag: "-20%",
-    tagColor: "badge-success bg-green-100 text-green-800 border-none",
-    icon: Image,
-    features: ["1M+ assets", "4K Video clips", "Custom requests"],
-  },
-  {
-    id: 4,
-    name: "Automation Toolkit",
-    desc: "Connect your favorite apps and automate repetitive tasks painlessly.",
-    price: 39,
-    tag: "Update",
-    tagColor: "badge-primary bg-purple-100 text-purple-800 border-none",
-    icon: Zap,
-    features: ["500+ integrations", "Multi-step zaps", "Custom API access"],
-  },
-  {
-    id: 5,
-    name: "Resume Builder Pro",
-    desc: "Create professional resumes that beat applicant tracking systems.",
-    price: 19,
-    tag: "New",
-    tagColor: "badge-info bg-blue-100 text-blue-800 border-none",
-    icon: FileText,
-    features: ["ATS-friendly", "Custom design", "Export to PDF/Word"],
-  },
-  {
-    id: 6,
-    name: "Social Media Content Kit",
-    desc: "A huge library of ready-to-post graphics and captions for your brand.",
-    price: 25,
-    tag: "Trending",
-    tagColor: "badge-secondary bg-pink-100 text-pink-800 border-none",
-    icon: Smartphone,
-    features: ["365-day calendar", "Hooks library", "Engagement boosters"],
-  },
-];
+const productIcons = {
+  "file-text": FileText,
+  image: Image,
+  palette: Palette,
+  "pen-tool": PenTool,
+  smartphone: Smartphone,
+  zap: Zap,
+};
 
 const DigitalTools = ({ cartItems, setCartItems }) => {
   const [activeTab, setActiveTab] = useState("products");
@@ -120,7 +67,7 @@ const DigitalTools = ({ cartItems, setCartItems }) => {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => {
               const isAdded = cartItems.some((item) => item.id === product.id);
-              const Icon = product.icon;
+              const Icon = productIcons[product.iconKey];
 
               return (
                 <div
