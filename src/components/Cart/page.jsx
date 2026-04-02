@@ -3,7 +3,22 @@ import { toast } from "react-toastify";
 
 const Cart = ({ cartItems, setCartItems }) => {
   const handleRemove = (id) => {
-    setCartItems(cartItems.filter(item => item.id !== id));
+    const removedItem = cartItems.find((item) => item.id === id);
+    setCartItems(cartItems.filter((item) => item.id !== id));
+
+    if (removedItem) {
+      toast.info(`${removedItem.name} removed from cart.`);
+    }
+  };
+
+  const handleClearCart = () => {
+    if (cartItems.length === 0) {
+      toast.info("Your cart is already empty.");
+      return;
+    }
+
+    setCartItems([]);
+    toast.info("Cart items cleared.");
   };
 
   const handleCheckout = () => {
@@ -17,11 +32,25 @@ const Cart = ({ cartItems, setCartItems }) => {
   };
   
   const totalPrice = cartItems.reduce((acc, item) => acc + item.price, 0);
+  const formattedTotal = new Intl.NumberFormat("en-US").format(totalPrice);
 
   return (
     <div className="card bg-base-100 border border-base-200 shadow-sm max-w-4xl mx-auto mt-6">
       <div className="card-body p-10 space-y-6">
-        <h3 className="card-title text-xl font-bold text-slate-900">Your Cart</h3>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="card-title text-xl font-bold text-slate-900">Your Cart</h3>
+            <p className="text-sm font-medium text-base-content/60">
+              {cartItems.length} item{cartItems.length === 1 ? "" : "s"} selected
+            </p>
+          </div>
+          <button
+            onClick={handleClearCart}
+            className="btn btn-ghost btn-sm font-bold text-base-content/70 hover:text-slate-900"
+          >
+            Clear Cart
+          </button>
+        </div>
         
         <div className="space-y-4">
           {cartItems.length === 0 ? (
@@ -35,7 +64,7 @@ const Cart = ({ cartItems, setCartItems }) => {
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 text-[15px]">{item.name}</h4>
-                    <p className="text-sm font-semibold text-base-content/50">${item.price}</p>
+                    <p className="text-sm font-semibold text-base-content/50">${item.price}/mo</p>
                   </div>
                 </div>
                 <button 
@@ -53,7 +82,7 @@ const Cart = ({ cartItems, setCartItems }) => {
 
         <div className="flex justify-between items-center text-slate-900">
           <span className="text-sm font-semibold text-base-content/60">Total:</span>
-          <span className="text-3xl font-bold">${totalPrice}</span>
+          <span className="text-3xl font-bold">${formattedTotal}</span>
         </div>
 
         <button 
