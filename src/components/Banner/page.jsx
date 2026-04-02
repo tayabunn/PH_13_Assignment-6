@@ -3,7 +3,7 @@ import { Play } from "lucide-react";
 const Banner = () => {
   return (
     <>
-      <section className="bg-base-200 py-24">
+      <section id="home" className="bg-base-200 py-24">
         <div className="section-container flex flex-col items-center gap-12 lg:flex-row">
           <div className="max-w-xl flex-1">
             <div className="badge badge-info mb-6 rounded-full border-none bg-blue-50 px-4 py-4 text-xs font-bold uppercase tracking-widest text-blue-700">

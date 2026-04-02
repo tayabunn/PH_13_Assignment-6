@@ -1,6 +1,14 @@
 import { ShoppingCart } from "lucide-react";
 
 const Navbar = ({ cartCount }) => {
+  const navLinks = [
+    { href: "#products", label: "products" },
+    { href: "#steps", label: "steps" },
+    { href: "#pricing", label: "pricing" },
+    { href: "#workflow", label: "workflow" },
+    { href: "#footer", label: "contact" },
+  ];
+
   return (
     <>
       <div className="navbar bg-base-100 shadow-sm">
@@ -13,11 +21,11 @@ const Navbar = ({ cartCount }) => {
               <ul
                 tabIndex={0}
                 className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                <li><a>Products</a></li>
-                <li><a>Features</a></li>
-                <li><a>Pricing</a></li>
-                <li><a>Testimonials</a></li>
-                <li><a>FAQ</a></li>
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="flex-1 flex items-center ml-2">
@@ -27,24 +35,28 @@ const Navbar = ({ cartCount }) => {
 
           <div className="navbar-center hidden lg:flex">
             <div className="flex items-center gap-6">
-              <a className="btn-sm font-semibold cursor-pointer hover:text-primary transition-colors">Products</a>
-              <a className="btn-sm font-semibold cursor-pointer hover:text-primary transition-colors">Features</a>
-              <a className="btn-sm font-semibold cursor-pointer hover:text-primary transition-colors">Pricing</a>
-              <a className="btn-sm font-semibold cursor-pointer hover:text-primary transition-colors">Testimonials</a>
-              <a className="btn-sm font-semibold cursor-pointer hover:text-primary transition-colors">FAQ</a>
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="btn-sm font-semibold cursor-pointer hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 
           <div className="navbar-end gap-2">
             <div className="indicator">
               {cartCount > 0 && <span className="indicator-item badge badge-primary font-bold text-xs">{cartCount}</span>}
-              <button className="btn btn-ghost btn-circle">
+              <a href="#products" className="btn btn-ghost btn-circle">
                 <ShoppingCart className="w-5 h-5" />
-              </button>
+              </a>
             </div>
-            <a className="btn btn-ghost font-bold hidden md:inline-flex">Log in</a>
-            <a className="btn btn-primary rounded-full px-6 font-bold hidden sm:inline-flex">
-              Get Started
+            <a href="#pricing" className="btn btn-ghost font-bold hidden md:inline-flex">log in</a>
+            <a href="#workflow" className="btn btn-primary rounded-full px-6 font-bold hidden sm:inline-flex">
+              get started
             </a>
           </div>
         </div>

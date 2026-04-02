@@ -2,7 +2,7 @@ import { Facebook, Linkedin, Twitter } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="footer block border-b border-white/10 bg-slate-900 px-6 py-20 text-slate-400">
+    <footer id="footer" className="footer block border-b border-white/10 bg-slate-900 px-6 py-20 text-slate-400">
       <div className="section-container mb-12 grid grid-cols-1 gap-12 border-b border-white/10 pb-12 md:grid-cols-12">
         <div className="flex flex-col gap-6 md:col-span-4 lg:col-span-5">
           <div className="flex items-center gap-1">
@@ -18,30 +18,30 @@ const Footer = () => {
         <div className="flex flex-col gap-6 md:col-span-2 lg:col-span-2">
           <h4 className="text-sm font-bold uppercase tracking-wider text-white">Product</h4>
           <div className="flex flex-col gap-4 text-sm font-medium">
-            <a className="link link-hover hover:text-primary">Features</a>
-            <a className="link link-hover hover:text-primary">Pricing</a>
-            <a className="link link-hover hover:text-primary">Templates</a>
-            <a className="link link-hover hover:text-primary">Integrations</a>
+            <a href="#products" className="link link-hover hover:text-primary">products</a>
+            <a href="#pricing" className="link link-hover hover:text-primary">pricing</a>
+            <a href="#steps" className="link link-hover hover:text-primary">steps</a>
+            <a href="#workflow" className="link link-hover hover:text-primary">workflow</a>
           </div>
         </div>
 
         <div className="flex flex-col gap-6 md:col-span-2 lg:col-span-2">
           <h4 className="text-sm font-bold uppercase tracking-wider text-white">Company</h4>
           <div className="flex flex-col gap-4 text-sm font-medium">
-            <a className="link link-hover hover:text-primary">About</a>
-            <a className="link link-hover hover:text-primary">Blog</a>
-            <a className="link link-hover hover:text-primary">Careers</a>
-            <a className="link link-hover hover:text-primary">Press</a>
+            <a href="#home" className="link link-hover hover:text-primary">about</a>
+            <a href="#products" className="link link-hover hover:text-primary">catalog</a>
+            <a href="#pricing" className="link link-hover hover:text-primary">plans</a>
+            <a href="#footer" className="link link-hover hover:text-primary">press</a>
           </div>
         </div>
 
         <div className="flex flex-col gap-6 md:col-span-4 lg:col-span-3">
           <h4 className="text-sm font-bold uppercase tracking-wider text-white">Resources</h4>
           <div className="mb-2 flex flex-col gap-4 text-sm font-medium">
-            <a className="link link-hover hover:text-primary">Documentation</a>
-            <a className="link link-hover hover:text-primary">Help Center</a>
-            <a className="link link-hover hover:text-primary">Community</a>
-            <a className="link link-hover hover:text-primary">Contact</a>
+            <a href="#products" className="link link-hover hover:text-primary">documentation</a>
+            <a href="#steps" className="link link-hover hover:text-primary">help center</a>
+            <a href="#workflow" className="link link-hover hover:text-primary">community</a>
+            <a href="#footer" className="link link-hover hover:text-primary">contact</a>
           </div>
           <h4 className="mt-2 text-sm font-bold uppercase tracking-wider text-white">Social</h4>
           <div className="flex gap-4">

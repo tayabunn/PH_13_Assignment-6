@@ -2,7 +2,7 @@ import React from 'react'
 
 const Steps = () => {
   return (
-    <section className="bg-base-200 py-24">
+    <section id="steps" className="bg-base-200 py-24">
       <div className="section-container">
         <div className="text-center mb-20">
           <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Get Started In 3 Steps</h2>

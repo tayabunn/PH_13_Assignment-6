@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 
 const Workflow = () => {
   return (
-    <section className="relative overflow-hidden bg-linear-to-r from-blue-600 to-primary px-6 py-24">
+    <section id="workflow" className="relative overflow-hidden bg-linear-to-r from-blue-600 to-primary px-6 py-24">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]"></div>
       <div className="section-container relative z-10 mx-auto max-w-4xl text-center">
         <h2 className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl">
