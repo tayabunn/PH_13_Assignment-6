@@ -1,10 +1,9 @@
-import React from 'react';
 import { toast } from "react-toastify";
 
 const Cart = ({ cartItems, setCartItems }) => {
   const handleRemove = (id) => {
     const removedItem = cartItems.find((item) => item.id === id);
-    setCartItems(cartItems.filter((item) => item.id !== id));
+    setCartItems((currentItems) => currentItems.filter((item) => item.id !== id));
 
     if (removedItem) {
       toast.info(`${removedItem.name} removed from cart.`);
@@ -17,7 +16,7 @@ const Cart = ({ cartItems, setCartItems }) => {
       return;
     }
 
-    setCartItems([]);
+    setCartItems(() => []);
     toast.info("Cart items cleared.");
   };
 
@@ -27,7 +26,7 @@ const Cart = ({ cartItems, setCartItems }) => {
       return;
     }
 
-    setCartItems([]);
+    setCartItems(() => []);
     toast.success("Checkout successful!");
   };
   

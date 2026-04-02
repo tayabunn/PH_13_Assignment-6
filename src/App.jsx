@@ -31,15 +31,19 @@ function App() {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
   }, [cartItems]);
 
+  const cartCount = cartItems.length;
+
   return (
     <div className="min-h-screen">
       <ToastContainer position="top-right" autoClose={2500} theme="light" />
-      <Navbar cartCount={cartItems.length} />
-      <Banner />
-      <DigitalTools cartItems={cartItems} setCartItems={setCartItems} />
-      <Steps />
-      <Pricing />
-      <Workflow />
+      <Navbar cartCount={cartCount} />
+      <main>
+        <Banner />
+        <DigitalTools cartItems={cartItems} setCartItems={setCartItems} />
+        <Steps />
+        <Pricing />
+        <Workflow />
+      </main>
       <Footer />
     </div>
   );

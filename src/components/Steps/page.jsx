@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Steps = () => {
   return (
     <section id="steps" className="bg-base-200 py-24">

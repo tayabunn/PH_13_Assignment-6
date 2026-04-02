@@ -25,12 +25,19 @@ const DigitalTools = ({ cartItems, setCartItems }) => {
   const [activeTab, setActiveTab] = useState("products");
 
   const handleAddToCart = (product) => {
-    if (!cartItems.find((item) => item.id === product.id)) {
-      setCartItems([...cartItems, product]);
-      toast.success(`${product.name} added to cart!`);
-    } else {
+    let isAdded = false;
+
+    setCartItems((currentItems) => {
+      isAdded = currentItems.some((item) => item.id === product.id);
+      return isAdded ? currentItems : [...currentItems, product];
+    });
+
+    if (isAdded) {
       toast.info(`${product.name} is already in your cart.`);
+      return;
     }
+
+    toast.success(`${product.name} added to cart!`);
   };
 
   return (
