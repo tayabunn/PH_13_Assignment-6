@@ -1,36 +1,44 @@
+import { Check } from "lucide-react";
+
 const Workflow = () => {
   return (
-    <section className="bg-linear-to-r from-blue-600 to-primary py-24 px-6 relative overflow-hidden">
+    <section className="relative overflow-hidden bg-linear-to-r from-blue-600 to-primary px-6 py-24">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]"></div>
-      <div className="section-container text-center max-w-4xl mx-auto relative z-10">
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+      <div className="section-container relative z-10 mx-auto max-w-4xl text-center">
+        <h2 className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl">
           Ready To Transform Your Workflow?
         </h2>
-        <p className="text-lg text-primary-content/80 font-medium mb-12 max-w-2xl mx-auto leading-relaxed">
+        <p className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed font-medium text-primary-content/80">
           Join thousands of professionals who are already using DigiTools to work smarter.
           Start your free trial today.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-          <a href="#products" className="btn bg-white border-white text-primary hover:bg-base-200 hover:border-base-200 font-bold px-10 h-14 rounded-full text-lg shadow-xl">
+        <div className="mb-12 flex flex-col justify-center gap-4 sm:flex-row">
+          <a href="#products" className="btn h-14 rounded-full border-white bg-white px-10 text-lg font-bold text-primary shadow-xl hover:border-base-200 hover:bg-base-200">
             Explore Products
           </a>
-          <a href="#pricing" className="btn btn-outline text-white hover:bg-white/10 border-2 border-white/30 hover:border-white font-bold px-10 h-14 rounded-full text-lg transition-all">
+          <a href="#pricing" className="btn btn-outline h-14 rounded-full border-2 border-white/30 px-10 text-lg font-bold text-white transition-all hover:border-white hover:bg-white/10">
             View Pricing
           </a>
         </div>
 
-        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-8 text-white text-[15px] font-bold">
+        <div className="flex flex-col flex-wrap items-center justify-center gap-8 text-[15px] font-bold text-white sm:flex-row">
           <span className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full bg-success text-success-content flex items-center justify-center text-xs font-bold">✓</div>
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-success text-success-content">
+              <Check className="h-3.5 w-3.5" />
+            </div>
             14-day free trial
           </span>
           <span className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full bg-success text-success-content flex items-center justify-center text-xs font-bold">✓</div>
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-success text-success-content">
+              <Check className="h-3.5 w-3.5" />
+            </div>
             No credit card required
           </span>
           <span className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full bg-success text-success-content flex items-center justify-center text-xs font-bold">✓</div>
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-success text-success-content">
+              <Check className="h-3.5 w-3.5" />
+            </div>
             Cancel anytime
           </span>
         </div>
