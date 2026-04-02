@@ -45,6 +45,7 @@ const Cart = ({ cartItems, setCartItems }) => {
             </p>
           </div>
           <button
+            type="button"
             onClick={handleClearCart}
             className="btn btn-ghost btn-sm font-bold text-base-content/70 hover:text-slate-900"
           >
@@ -68,7 +69,9 @@ const Cart = ({ cartItems, setCartItems }) => {
                   </div>
                 </div>
                 <button 
+                  type="button"
                   onClick={() => handleRemove(item.id)}
+                  aria-label={`remove ${item.name} from cart`}
                   className="btn btn-ghost btn-sm text-[#e83d84] hover:bg-transparent hover:text-pink-700 font-bold tracking-wide"
                 >
                   Remove
@@ -86,6 +89,7 @@ const Cart = ({ cartItems, setCartItems }) => {
         </div>
 
         <button 
+          type="button"
           className="btn btn-primary btn-block rounded-full font-bold h-14 text-[15px]"
           onClick={handleCheckout}
         >

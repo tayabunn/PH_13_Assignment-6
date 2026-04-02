@@ -22,7 +22,11 @@ const Banner = () => {
               <a href="#products" className="btn btn-primary h-12 rounded-full px-8 text-base font-bold shadow-sm">
                 Explore Products
               </a>
-              <button className="btn btn-outline h-12 gap-2 rounded-full bg-base-100 px-8 text-base font-bold hover:border-primary hover:bg-primary hover:text-primary-content">
+              <button
+                type="button"
+                aria-label="watch product demo"
+                className="btn btn-outline h-12 gap-2 rounded-full bg-base-100 px-8 text-base font-bold hover:border-primary hover:bg-primary hover:text-primary-content"
+              >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-current text-xs">
                   <Play className="h-3 w-3 fill-current" />
                 </span>

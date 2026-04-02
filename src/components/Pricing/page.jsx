@@ -43,7 +43,7 @@ const Pricing = () => {
                 </ul>
               </div>
               <div className="card-actions">
-                <button className="btn btn-primary btn-block h-12 rounded-full font-bold">
+                <button type="button" className="btn btn-primary btn-block h-12 rounded-full font-bold">
                   Get Started Free
                 </button>
               </div>
@@ -96,7 +96,7 @@ const Pricing = () => {
                 </ul>
               </div>
               <div className="card-actions">
-                <button className="btn btn-block h-14 rounded-full border-white bg-white text-base font-bold text-primary shadow-xl hover:border-base-200 hover:bg-base-200">
+                <button type="button" className="btn btn-block h-14 rounded-full border-white bg-white text-base font-bold text-primary shadow-xl hover:border-base-200 hover:bg-base-200">
                   Start Pro Trial
                 </button>
               </div>
@@ -136,7 +136,7 @@ const Pricing = () => {
                 </ul>
               </div>
               <div className="card-actions">
-                <button className="btn btn-primary btn-block h-12 rounded-full font-bold">
+                <button type="button" className="btn btn-primary btn-block h-12 rounded-full font-bold">
                   Contact Sales
                 </button>
               </div>

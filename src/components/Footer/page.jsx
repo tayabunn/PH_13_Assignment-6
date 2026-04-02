@@ -45,13 +45,13 @@ const Footer = () => {
           </div>
           <h4 className="mt-2 text-sm font-bold uppercase tracking-wider text-white">Social</h4>
           <div className="flex gap-4">
-            <button className="btn btn-circle btn-sm border-none bg-white text-lg hover:bg-primary hover:text-white">
+            <button type="button" aria-label="visit our facebook page" className="btn btn-circle btn-sm border-none bg-white text-lg hover:bg-primary hover:text-white">
               <Facebook className="h-4 w-4" />
             </button>
-            <button className="btn btn-circle btn-sm border-none bg-white hover:bg-primary hover:text-white">
+            <button type="button" aria-label="visit our linkedin page" className="btn btn-circle btn-sm border-none bg-white hover:bg-primary hover:text-white">
               <Linkedin className="h-4 w-4" />
             </button>
-            <button className="btn btn-circle btn-sm border-none bg-white hover:bg-primary hover:text-white">
+            <button type="button" aria-label="visit our twitter page" className="btn btn-circle btn-sm border-none bg-white hover:bg-primary hover:text-white">
               <Twitter className="h-4 w-4" />
             </button>
           </div>

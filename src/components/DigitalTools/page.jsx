@@ -48,13 +48,17 @@ const DigitalTools = ({ cartItems, setCartItems }) => {
           <div className="flex items-center justify-center">
             <div className="inline-flex gap-1 rounded-full border border-base-200 bg-transparent p-1.5 shadow-sm">
               <button
+                type="button"
                 onClick={() => setActiveTab("products")}
+                aria-pressed={activeTab === "products"}
                 className={`btn h-12 rounded-full border-none px-8 font-bold ${activeTab === "products" ? "btn-primary shadow-md" : "btn-ghost text-base-content"}`}
               >
                 Products
               </button>
               <button
+                type="button"
                 onClick={() => setActiveTab("cart")}
+                aria-pressed={activeTab === "cart"}
                 className={`btn h-12 rounded-full border-none px-8 font-bold ${activeTab === "cart" ? "btn-primary shadow-md" : "btn-ghost text-base-content"}`}
               >
                 Cart ({cartItems.length})
@@ -107,8 +111,10 @@ const DigitalTools = ({ cartItems, setCartItems }) => {
 
                     <div className="card-actions mt-4 justify-end">
                       <button
+                        type="button"
                         onClick={() => handleAddToCart(product)}
                         disabled={isAdded}
+                        aria-label={isAdded ? `${product.name} is already in the cart` : `add ${product.name} to cart`}
                         className={`btn btn-block rounded-full font-bold shadow-md ${isAdded ? "btn-success text-white" : "btn-primary"}`}
                       >
                         {isAdded ? "Added To Cart" : "Get Now"}

@@ -15,7 +15,7 @@ const Navbar = ({ cartCount }) => {
         <div className="section-container flex w-full">
           <div className="navbar-start">
             <div className="dropdown">
-              <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+              <div tabIndex={0} role="button" aria-label="open navigation menu" className="btn btn-ghost lg:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
               </div>
               <ul
@@ -50,7 +50,7 @@ const Navbar = ({ cartCount }) => {
           <div className="navbar-end gap-2">
             <div className="indicator">
               {cartCount > 0 && <span className="indicator-item badge badge-primary font-bold text-xs">{cartCount}</span>}
-              <a href="#products" className="btn btn-ghost btn-circle">
+              <a href="#products" aria-label="view product section" className="btn btn-ghost btn-circle">
                 <ShoppingCart className="w-5 h-5" />
               </a>
             </div>
